@@ -15,7 +15,7 @@ This page provides a high-level overview. For full chart recipes, see
 library(ggplot2)
 library(maison)
 
-set_maison(base_family = "sans")
+set_maison()
 ```
 
 [`set_maison()`](https://maison.profvincent.com/reference/set_maison.md)
@@ -27,8 +27,8 @@ the default tinytable theme. Every chart and table after it will be in
 “the house style.”
 
 The `base_family` option allows you to specify the font that will be
-used throughout. It defaults to `"sans"`. It is compatible with any font
-installed on your system.
+used throughout. It defaults to Hanken Grotesk (see Fonts below). It is
+compatible with any font installed on your system.
 
 ``` r
 
@@ -61,7 +61,7 @@ horizontal bars, so the gridlines run along the values:
 ggplot(sales, aes(units, region)) +
   geom_col() +
   labs(title = "The North sells the most", x = NULL, y = NULL) +
-  theme_maison(base_family = "sans", grid = "X")
+  theme_maison(grid = "X")
 ```
 
 ![](maison_files/figure-html/horizontal-1.png)
@@ -140,7 +140,7 @@ ggplot(grid_data, aes(x, factor(y), fill = value)) +
   geom_tile() +
   scale_fill_maison_c("seq_cobalt") +
   labs(title = "Tints and gradients are easy", x = NULL, y = NULL) +
-  theme_maison(base_family = "sans", grid = "", legend_position = "none")
+  theme_maison(grid = "", legend_position = "none")
 ```
 
 ![](maison_files/figure-html/continuous-1.png)
@@ -180,7 +180,7 @@ table rules for dark slides.
 ggplot(mix, aes(wave, share, fill = segment)) +
   geom_col() +
   labs(title = "New buyers grow each wave", x = NULL, y = NULL) +
-  theme_maison(base_family = "sans", dark = TRUE)
+  theme_maison(dark = TRUE)
 ```
 
 ![](maison_files/figure-html/dark-1.png)

@@ -53,11 +53,9 @@ as [`ragg::agg_png()`](https://ragg.r-lib.org/reference/agg_png.html)
 
 ``` r
 check_maison_fonts()
-#> ✖ Missing: "Hanken Grotesk", "Newsreader", and "IBM Plex Mono". Text set in a
-#>   missing family is drawn in a fallback font.
-#> ℹ Hanken Grotesk: install it from
-#>   https://fonts.google.com/specimen/Hanken+Grotesk, or run
-#>   `systemfonts::get_from_google_fonts("Hanken Grotesk")`.
+#> ✔ Available: "Hanken Grotesk".
+#> ✖ Missing: "Newsreader" and "IBM Plex Mono". Text set in a missing family is
+#>   drawn in a fallback font.
 #> ℹ Newsreader: install it from https://fonts.google.com/specimen/Newsreader, or
 #>   run `systemfonts::get_from_google_fonts("Newsreader")`.
 #> ℹ IBM Plex Mono: install it from

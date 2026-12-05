@@ -31,9 +31,9 @@ New to maison? Start with
 which covers the setup, fonts, palettes, dark slides and transparent
 backgrounds.
 
-The charts below end with `theme_maison(base_family = "sans")` so this
-page builds on machines without the house fonts. In my own work the base
-font is Adobe’s Aktiv Grotesk.
+The charts below use maison’s default font, Hanken Grotesk. On a machine
+without it, maison warns once and draws them in `"sans"`. In my own work
+the base font is Adobe’s Aktiv Grotesk.
 
 ``` r
 
@@ -105,7 +105,7 @@ ggplot(markets, aes(score, market, fill = market)) +
     subtitle = "Satisfaction score (0 to 100)",
     x = NULL, y = NULL
   ) +
-  theme_maison(base_family = "sans", grid = "") +
+  theme_maison(grid = "") +
   theme(axis.text.y = element_text(hjust = 0))
 ```
 
@@ -150,7 +150,7 @@ ggplot(attributes, aes(y = attribute)) +
     subtitle = "Percent agreeing, before (hollow) and after (solid) the campaign",
     x = NULL, y = NULL
   ) +
-  theme_maison(base_family = "sans", grid = "X") +
+  theme_maison(grid = "X") +
   theme(
     axis.text.y = element_text(hjust = 0),
     axis.text.x = element_text(size = 9, face = "bold")
@@ -200,7 +200,7 @@ ggplot(concepts, aes(score, concept)) +
     subtitle = "Appeal (0 to 10). The dot is the mean.",
     x = NULL, y = NULL
   ) +
-  theme_maison(base_family = "sans", grid = "X") +
+  theme_maison(grid = "X") +
   theme(
     axis.text.y = element_text(face = "bold", hjust = 0),
     axis.text.x = element_text(face = "bold", size = 9)
@@ -239,7 +239,7 @@ p_likert <- ggplot(survey, aes(share, item, fill = answer)) +
   scale_x_continuous(breaks = NULL, expand = c(0, 0)) +
   labs(title = "Most agree it is easy to use", subtitle = "Percent of respondents", x = NULL, y = NULL) +
   theme_maison(
-    base_family = "sans", grid = "", legend_location = "panel",
+    grid = "", legend_location = "panel",
     plot_margin = margin(r = 12)
   ) +
   theme(axis.text.y = element_text(hjust = 0))
@@ -296,7 +296,7 @@ ggplot(image, aes(attribute, brand, fill = share)) +
     subtitle = "Percent who link each attribute to each brand",
     x = NULL, y = NULL
   ) +
-  theme_maison(base_family = "sans", grid = "", legend_position = "none") +
+  theme_maison(grid = "", legend_position = "none") +
   theme(axis.text.y = element_text(hjust = 0))
 ```
 
@@ -339,7 +339,7 @@ ggplot(quarters, aes(quarter, share)) +
     subtitle = "Market share by quarter (percent)",
     x = NULL, y = NULL
   ) +
-  theme_maison(base_family = "sans")
+  theme_maison()
 ```
 
 ![](gallery_files/figure-html/dot-timeline-1.png)
@@ -390,7 +390,7 @@ ggplot(tracker, aes(month, index)) +
   scale_x_date(date_labels = "%Y", date_breaks = "1 year") +
   coord_cartesian(clip = "off") +
   labs(title = "Awareness ends the period at its high", subtitle = "Monthly index", x = NULL, y = NULL) +
-  theme_maison(base_family = "sans", plot_margin = margin(r = 55))
+  theme_maison(plot_margin = margin(r = 55))
 ```
 
 ![](gallery_files/figure-html/time-series-1.png)
@@ -438,7 +438,7 @@ ggplot(regions, aes(t, score)) +
     x = NULL, y = NULL
   ) +
   theme_maison(
-    base_family = "sans", axis_text_size = 8,
+    axis_text_size = 8,
     panel_spacing = grid::unit(1, "lines")
   ) +
   theme(
@@ -489,7 +489,7 @@ ggplot(health) +
     subtitle = "Brand health score",
     x = NULL, y = NULL
   ) +
-  theme_maison(base_family = "sans", grid = "", axis_text_size = 8, plot_margin = margin(r = 12)) +
+  theme_maison(grid = "", axis_text_size = 8, plot_margin = margin(r = 12)) +
   theme(axis.text = element_text(face = "bold"), axis.text.x = element_text(hjust = 0))
 ```
 
@@ -522,7 +522,7 @@ ggplot(brands, aes(awareness, change)) +
   geom_point(aes(size = buyers, colour = client), alpha = 0.7, show.legend = FALSE) +
   ggrepel::geom_text_repel(
     aes(label = brand),
-    family = "sans", colour = maison_colors[["ink"]], size = small,
+    family = "Hanken Grotesk", colour = maison_colors[["ink"]], size = small,
     box.padding = 0.5, point.padding = 12, min.segment.length = 0.3, seed = 1
   ) +
   scale_colour_manual(values = c(`FALSE` = maison_colors[["plum"]], `TRUE` = red)) +
@@ -532,7 +532,7 @@ ggplot(brands, aes(awareness, change)) +
     subtitle = "Bubble size is the number of buyers. Brand I is the client.",
     x = "Awareness, percent", y = "Change in share, points"
   ) +
-  theme_maison(base_family = "sans", grid = "XY")
+  theme_maison(grid = "XY")
 ```
 
 ![](gallery_files/figure-html/bubble-1.png)
@@ -565,7 +565,7 @@ ggplot(intent, aes(2, share, fill = answer)) +
   coord_polar(theta = "y") +
   xlim(0.5, 2.5) +
   labs(title = "Three in four would buy", subtitle = "Purchase intent, percent") +
-  theme_maison(base_family = "sans", void = TRUE)
+  theme_maison(void = TRUE)
 ```
 
 ![](gallery_files/figure-html/donut-1.png)
