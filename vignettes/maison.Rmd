@@ -10,7 +10,8 @@ vignette: >
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE, comment = "#>",
-  fig.width = 7, fig.height = 3.6, dpi = 96, out.width = "100%"
+  fig.width = 7, fig.height = 3.6, dpi = 96, out.width = "100%",
+  dev = "ragg_png"
 )
 ```
 
@@ -24,14 +25,14 @@ its palettes and scales, and a matching tinytable theme. This page provides a hi
 library(ggplot2)
 library(maison)
 
-set_maison(base_family = "sans")
+set_maison()
 ```
 
 `set_maison()` makes `theme_maison()` the default ggplot2 theme and
 `theme_maison_tt()` the default tinytable theme. Every chart and table after it
 will be in "the house style."
 
-The `base_family` option allows you to specify the font that will be used throughout. It defaults to `"sans"`. It is compatible with any font installed on your system.
+The `base_family` option allows you to specify the font that will be used throughout. It defaults to Hanken Grotesk (see Fonts below). It is compatible with any font installed on your system.
 
 ```{r first-chart}
 sales <- data.frame(
@@ -54,7 +55,7 @@ along the values:
 ggplot(sales, aes(units, region)) +
   geom_col() +
   labs(title = "The North sells the most", x = NULL, y = NULL) +
-  theme_maison(base_family = "sans", grid = "X")
+  theme_maison(grid = "X")
 ```
 
 ## Fonts
@@ -84,15 +85,15 @@ named$row <- (seq_len(nrow(named)) - 1) %/% 6
 ggplot(named, aes(col, -row, fill = color, colour = maison_label_color(color))) +
   geom_tile(colour = maison_colors[["warm_white"]], linewidth = 1.5) +
   geom_text(aes(x = col - 0.42, y = -row + 0.1, label = color),
-            hjust = 0, size = 3.2, fontface = "bold", family = "sans") +
+            hjust = 0, size = 3.2, fontface = "bold") +
   geom_text(aes(x = col - 0.42, y = -row - 0.15, label = name),
-            hjust = 0, size = 2.6, family = "sans") +
+            hjust = 0, size = 2.6) +
   scale_fill_identity() +
   scale_colour_identity() +
   scale_x_continuous(breaks = NULL, expand = c(0, 0)) +
   scale_y_continuous(breaks = NULL, expand = c(0, 0)) +
   labs(x = NULL, y = NULL) +
-  theme_maison(base_family = "sans", grid = "")
+  theme_maison(grid = "")
 ```
 
 These are the palettes, each at its full length, with the name below the hex
@@ -116,15 +117,15 @@ swatches$y <- as.numeric(swatches$palette)
 ggplot(swatches, aes(step, y, fill = color, colour = maison_label_color(color))) +
   geom_tile(colour = maison_colors[["warm_white"]], linewidth = 1.5) +
   geom_text(aes(x = step - 0.42, y = y + 0.12, label = color),
-            hjust = 0, size = 2.5, fontface = "bold", family = "sans") +
+            hjust = 0, size = 2.5, fontface = "bold") +
   geom_text(aes(x = step - 0.42, y = y - 0.17, label = name),
-            hjust = 0, size = 2.2, family = "sans") +
+            hjust = 0, size = 2.2) +
   scale_fill_identity() +
   scale_colour_identity() +
   scale_x_continuous(breaks = NULL, expand = c(0, 0)) +
   scale_y_continuous(breaks = seq_along(palettes), labels = rev(palettes), expand = c(0, 0)) +
   labs(title = "maison palettes", x = NULL, y = NULL) +
-  theme_maison(base_family = "sans", grid = "") +
+  theme_maison(grid = "") +
   theme(axis.text.y = element_text(hjust = 0))
 ```
 
@@ -168,7 +169,7 @@ ggplot(grid_data, aes(x, factor(y), fill = value)) +
   geom_tile() +
   scale_fill_maison_c("seq_cobalt") +
   labs(title = "Tints and gradients are easy", x = NULL, y = NULL) +
-  theme_maison(base_family = "sans", grid = "", legend_position = "none")
+  theme_maison(grid = "", legend_position = "none")
 ```
 
 ## Tables
@@ -193,7 +194,7 @@ slides.
 ggplot(mix, aes(wave, share, fill = segment)) +
   geom_col() +
   labs(title = "New buyers grow each wave", x = NULL, y = NULL) +
-  theme_maison(base_family = "sans", dark = TRUE)
+  theme_maison(dark = TRUE)
 ```
 
 
