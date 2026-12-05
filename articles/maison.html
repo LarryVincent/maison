@@ -131,15 +131,13 @@ device that finds system fonts, such as <code><a href="https://ragg.r-lib.org/re
 <div class="section level2">
 <h2 id="colors-and-palettes">Colors and palettes<a class="anchor" aria-label="anchor" href="#colors-and-palettes"></a>
 </h2>
-<p><code>maison_colors</code> holds every house color by name. Use
-names, not hex codes:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">maison_colors</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"plum"</span>, <span class="st">"red"</span>, <span class="st">"olive"</span>, <span class="st">"warm_white"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;       plum        red      olive warm_white </span></span>
-<span><span class="co">#&gt;  "#463752"  "#C0292D"  "#807B6C"  "#FAF9F7"</span></span></code></pre></div>
-<p>These are the palettes, each at its full length. A swatch shows its
-<code>maison_colors</code> name when it has one, otherwise its hex
-code:</p>
+<p>Hex codes work anywhere ggplot2 takes a color. maison also names 18
+of its colors in <code>maison_colors</code>, as a shortcut:
+<code>maison_colors[["plum"]]</code> is <code>"#463752"</code>.
+<code><a href="../reference/maison_highlight.html">maison_highlight()</a></code> takes these names.</p>
+<p><img src="maison_files/figure-html/named-colors-1.png" class="r-plt" alt="" width="100%"></p>
+<p>These are the palettes, each at its full length, with the name below
+the hex code where there is one:</p>
 <p><img src="maison_files/figure-html/palettes-1.png" class="r-plt" alt="" width="100%"></p>
 <p><code>maison_pal("seq_cobalt")(5)</code> returns any palette as hex
 codes.</p>
@@ -150,7 +148,7 @@ codes.</p>
 <p>The theme already colors a discrete fill with the categorical palette
 and a continuous fill with <code>seq_purple</code>, so most charts need
 no scale call:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mix</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  wave <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Wave 1"</span>, <span class="st">"Wave 2"</span>, <span class="st">"Wave 3"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span>
 <span>  segment <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Loyal"</span>, <span class="st">"Switcher"</span>, <span class="st">"New"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Loyal"</span>, <span class="st">"Switcher"</span>, <span class="st">"New"</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -199,7 +197,7 @@ first:</p>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">grid_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html" class="external-link">expand.grid</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">12</span>, y <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">)</span></span>
 <span><span class="va">grid_data</span><span class="op">$</span><span class="va">value</span> <span class="op">&lt;-</span> <span class="va">grid_data</span><span class="op">$</span><span class="va">x</span> <span class="op">*</span> <span class="va">grid_data</span><span class="op">$</span><span class="va">y</span></span>
 <span></span>
@@ -217,43 +215,43 @@ first:</p>
 gets the house rules: hairline rows, a heavier closing rule, bold
 headers, the first column left and the rest right. Typeface and size
 come from the document’s stylesheet.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">tinytable</span><span class="fu">::</span><span class="fu"><a href="https://vincentarelbundock.github.io/tinytable/man/tt.html" class="external-link">tt</a></span><span class="op">(</span><span class="va">sales</span><span class="op">)</span></span></code></pre></div>
 
     <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_7t6aln2dcbgflq5fr5at = TinyTable.createTableFunctions("tinytable_7t6aln2dcbgflq5fr5at");
+      const tableFns_9oagkugirtrb7qopqgxi = TinyTable.createTableFunctions("tinytable_9oagkugirtrb7qopqgxi");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '4', j: 2 } ], css_id: 'tinytable_css_iql8txw4cc6mft0dy604',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_d3j352rg5vy00by7sp10',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_73exnfxfir4dpo27r1ld',}, 
-          { positions: [ { i: '4', j: 1 } ], css_id: 'tinytable_css_takh8bb2pt7n4fnr1a2n',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 } ], css_id: 'tinytable_css_s86cdzn5gl6ezpwk4iyv',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_mctgosm05zh79i0euqdq',}, 
+          { positions: [ { i: '4', j: 2 } ], css_id: 'tinytable_css_umz6n4nhzerml1qpddpe',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_hocby7vqb4atsmxstblz',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_f82xrsqwbvuudzlcoqef',}, 
+          { positions: [ { i: '4', j: 1 } ], css_id: 'tinytable_css_69qy7guucuhl938f4oiy',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 } ], css_id: 'tinytable_css_u4e3wki2hzjvo1hxf48f',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_z53dk0t2pshc5bk6vmcw',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_7t6aln2dcbgflq5fr5at.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_9oagkugirtrb7qopqgxi.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_7t6aln2dcbgflq5fr5at td.tinytable_css_iql8txw4cc6mft0dy604, #tinytable_7t6aln2dcbgflq5fr5at th.tinytable_css_iql8txw4cc6mft0dy604 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
-    #tinytable_7t6aln2dcbgflq5fr5at td.tinytable_css_d3j352rg5vy00by7sp10, #tinytable_7t6aln2dcbgflq5fr5at th.tinytable_css_d3j352rg5vy00by7sp10 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
-    #tinytable_7t6aln2dcbgflq5fr5at td.tinytable_css_73exnfxfir4dpo27r1ld, #tinytable_7t6aln2dcbgflq5fr5at th.tinytable_css_73exnfxfir4dpo27r1ld {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold; text-align: right }
-    #tinytable_7t6aln2dcbgflq5fr5at td.tinytable_css_takh8bb2pt7n4fnr1a2n, #tinytable_7t6aln2dcbgflq5fr5at th.tinytable_css_takh8bb2pt7n4fnr1a2n {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_7t6aln2dcbgflq5fr5at td.tinytable_css_s86cdzn5gl6ezpwk4iyv, #tinytable_7t6aln2dcbgflq5fr5at th.tinytable_css_s86cdzn5gl6ezpwk4iyv {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_7t6aln2dcbgflq5fr5at td.tinytable_css_mctgosm05zh79i0euqdq, #tinytable_7t6aln2dcbgflq5fr5at th.tinytable_css_mctgosm05zh79i0euqdq {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold; text-align: left }
+    #tinytable_9oagkugirtrb7qopqgxi td.tinytable_css_umz6n4nhzerml1qpddpe, #tinytable_9oagkugirtrb7qopqgxi th.tinytable_css_umz6n4nhzerml1qpddpe {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
+    #tinytable_9oagkugirtrb7qopqgxi td.tinytable_css_hocby7vqb4atsmxstblz, #tinytable_9oagkugirtrb7qopqgxi th.tinytable_css_hocby7vqb4atsmxstblz {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
+    #tinytable_9oagkugirtrb7qopqgxi td.tinytable_css_f82xrsqwbvuudzlcoqef, #tinytable_9oagkugirtrb7qopqgxi th.tinytable_css_f82xrsqwbvuudzlcoqef {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold; text-align: right }
+    #tinytable_9oagkugirtrb7qopqgxi td.tinytable_css_69qy7guucuhl938f4oiy, #tinytable_9oagkugirtrb7qopqgxi th.tinytable_css_69qy7guucuhl938f4oiy {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_9oagkugirtrb7qopqgxi td.tinytable_css_u4e3wki2hzjvo1hxf48f, #tinytable_9oagkugirtrb7qopqgxi th.tinytable_css_u4e3wki2hzjvo1hxf48f {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_9oagkugirtrb7qopqgxi td.tinytable_css_z53dk0t2pshc5bk6vmcw, #tinytable_9oagkugirtrb7qopqgxi th.tinytable_css_z53dk0t2pshc5bk6vmcw {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold; text-align: left }
     </style>
 <div class="container">
-      <table class="table tinytable compact-design-tbl" id="tinytable_7t6aln2dcbgflq5fr5at" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable compact-design-tbl" id="tinytable_9oagkugirtrb7qopqgxi" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1">region</th>
                 <th scope="col" data-row="0" data-col="2">units</th>
@@ -289,7 +287,7 @@ that stay readable on charcoal. Use it on one chart with
 <code>theme_maison(dark = TRUE)</code>, or for a whole dark deck with
 <code>set_maison(dark = TRUE)</code>, which also sets the table rules
 for dark slides.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">mix</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">wave</span>, <span class="va">share</span>, fill <span class="op">=</span> <span class="va">segment</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>title <span class="op">=</span> <span class="st">"New buyers grow each wave"</span>, x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>

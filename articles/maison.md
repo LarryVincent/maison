@@ -85,18 +85,16 @@ fonts, such as
 
 ## Colors and palettes
 
-`maison_colors` holds every house color by name. Use names, not hex
-codes:
+Hex codes work anywhere ggplot2 takes a color. maison also names 18 of
+its colors in `maison_colors`, as a shortcut: `maison_colors[["plum"]]`
+is `"#463752"`.
+[`maison_highlight()`](https://maison.profvincent.com/reference/maison_highlight.md)
+takes these names.
 
-``` r
+![](maison_files/figure-html/named-colors-1.png)
 
-maison_colors[c("plum", "red", "olive", "warm_white")]
-#>       plum        red      olive warm_white 
-#>  "#463752"  "#C0292D"  "#807B6C"  "#FAF9F7"
-```
-
-These are the palettes, each at its full length. A swatch shows its
-`maison_colors` name when it has one, otherwise its hex code:
+These are the palettes, each at its full length, with the name below the
+hex code where there is one:
 
 ![](maison_files/figure-html/palettes-1.png)
 
