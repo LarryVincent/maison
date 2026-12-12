@@ -127,7 +127,8 @@ scale chose.
 **Use it when** the same items were measured twice: pre and post campaign,
 last wave and this wave, two segments. Each row shows where an item started
 and where it ended. The hollow dot is before, the solid dot is after, and the
-row that matters gets the red dot.
+row that matters gets the red dot, with a faint red halo so the eye finds it
+first.
 
 ```{r dumbbell}
 attributes <- data.frame(
@@ -142,6 +143,8 @@ ggplot(attributes, aes(y = attribute)) +
   geom_segment(aes(x = before, xend = after), linewidth=1.5, alpha = 0.6) +
   geom_point(aes(x = before), shape = 21, size = 3.5, fill = maison_colors[["warm_white"]]) +
   geom_point(aes(x = after), size = 4) +
+  # the halo
+  geom_point(aes(x = after), data = top, size = 8, colour = red, alpha = 0.2) +
   geom_point(aes(x = after), data = top, size = 4, colour = red) +
   labs(
     title = "Innovation moved the most",
@@ -156,7 +159,9 @@ ggplot(attributes, aes(y = attribute)) +
 ```
 
 **maison vs ggplot2:** the theme gives segments and points the same plum, so
-the three layers match with no color arguments. Everything else is ggplot2.
+the three layers match with no color arguments. The halo is one more
+`geom_point()` under the red dot, twice the size at 20% opacity. Everything
+else is ggplot2.
 
 ### Concept test (boxplot)
 
