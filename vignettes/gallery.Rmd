@@ -241,17 +241,40 @@ p_likert <- ggplot(survey, aes(share, item, fill = answer)) +
 p_likert + scale_fill_maison_likert()
 ```
 
-When neither end of the scale is good or bad, such as "prefer A" against
-"prefer B", use the `"quiet"` palette so the colors don't pass judgment.
+When the scale runs one way, from none to a lot, such as "Not at all
+satisfied" to "Completely satisfied", the low end isn't bad news, so don't
+color it red. Use tints of one color instead: light for the low end, dark
+for the high end.
 
 ```{r likert-quiet, fig.height = 3.4}
-p_likert + scale_fill_maison_likert("quiet")
+satisfaction <- c("Not at all", "Slightly", "Moderately", "Very", "Completely")
+ratings <- data.frame(
+  area = rep(c("Delivery", "Checkout", "Support"), each = 5),
+  answer = factor(rep(satisfaction, 3), levels = satisfaction, ordered = TRUE),
+  share = c(3, 8, 21, 38, 30, 5, 12, 27, 34, 22, 11, 19, 30, 26, 14)
+)
+
+ggplot(ratings, aes(share, area, fill = answer)) +
+  geom_col(position = position_stack(reverse = TRUE)) +
+  geom_text(
+    aes(label = share, colour = after_scale(maison_label_color(fill))),
+    position = position_stack(vjust = 0.5, reverse = TRUE), size = small
+  ) +
+  scale_fill_manual(values = maison_pal("seq_purple")(7)[3:7]) +
+  scale_x_continuous(breaks = NULL, expand = c(0, 0)) +
+  labs(title = "Support trails on satisfaction", subtitle = "Percent of respondents", x = NULL, y = NULL) +
+  theme_maison(
+    grid = "", legend_location = "panel",
+    plot_margin = margin(r = 12)
+  ) +
+  theme(axis.text.y = element_text(hjust = 0))
 ```
 
-**maison vs ggplot2:** the rust-to-green and quiet palettes are maison, and
-you always need `scale_fill_maison_likert()` because ggplot2 doesn't apply
-theme palettes to ordered factors. `legend_location = "panel"` starts the
-legend where the bars start. The stacking and labels are ggplot2.
+**maison vs ggplot2:** the rust-to-green palette is maison, and you always
+need `scale_fill_maison_likert()` because ggplot2 doesn't apply theme
+palettes to ordered factors. The one-color chart takes the five darker steps
+of `"seq_purple"` through `scale_fill_manual()`. `legend_location = "panel"`
+starts the legend where the bars start. The stacking and labels are ggplot2.
 
 ### Brand image grid (heatmap)
 
