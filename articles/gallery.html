@@ -195,7 +195,8 @@ plain ggplot2. <code><a href="../reference/maison_label_color.html">maison_label
 <p><strong>Use it when</strong> the same items were measured twice: pre
 and post campaign, last wave and this wave, two segments. Each row shows
 where an item started and where it ended. The hollow dot is before, the
-solid dot is after, and the row that matters gets the red dot.</p>
+solid dot is after, and the row that matters gets the red dot and a
+halo.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">attributes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  attribute <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Trustworthy"</span>, <span class="st">"Good value"</span>, <span class="st">"Easy to use"</span>, <span class="st">"Innovative"</span>, <span class="st">"For people like me"</span><span class="op">)</span>,</span>
@@ -210,6 +211,8 @@ solid dot is after, and the row that matters gets the red dot.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">before</span><span class="op">)</span>, shape <span class="op">=</span> <span class="fl">21</span>, size <span class="op">=</span> <span class="fl">3.5</span>, fill <span class="op">=</span> <span class="va">maison_colors</span><span class="op">[[</span><span class="st">"warm_white"</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">after</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">after</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">top</span>, size <span class="op">=</span> <span class="fl">4</span>, colour <span class="op">=</span> <span class="va">red</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="co"># the halo</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">after</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">top</span>, shape <span class="op">=</span> <span class="fl">21</span>, size <span class="op">=</span> <span class="fl">6.5</span>, stroke <span class="op">=</span> <span class="fl">1</span>, colour <span class="op">=</span> <span class="va">red</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
 <span>    title <span class="op">=</span> <span class="st">"Innovation moved the most"</span>,</span>
 <span>    subtitle <span class="op">=</span> <span class="st">"Percent agreeing, before (hollow) and after (solid) the campaign"</span>,</span>
@@ -223,7 +226,8 @@ solid dot is after, and the row that matters gets the red dot.</p>
 <p><img src="gallery_files/figure-html/dumbbell-1.png" class="r-plt" alt="" width="100%"></p>
 <p><strong>maison vs ggplot2:</strong> the theme gives segments and
 points the same plum, so the three layers match with no color arguments.
-Everything else is ggplot2.</p>
+The halo is the same hollow red ring as in the dot timeline. Everything
+else is ggplot2.</p>
 </div>
 <div class="section level3">
 <h3 id="concept-test-boxplot">Concept test (boxplot)<a class="anchor" aria-label="anchor" href="#concept-test-boxplot"></a>
@@ -368,8 +372,8 @@ color is <code><a href="../reference/maison_label_color.html">maison_label_color
 tracker, an annual study. Each dot is a wave of fieldwork, so the reader
 can see there is no data between them. We use these a lot. They have to
 register on a small screen, so the line is thick and a shade lighter
-than the dots. Circle the moments that matter with a hollow red ring and
-label them in red.</p>
+than the dots. Circle the moments that matter with a halo, a hollow red
+ring, and label them in red.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1127</span><span class="op">)</span></span>
 <span><span class="va">quarters</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>quarter <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2022-01-01"</span><span class="op">)</span>, by <span class="op">=</span> <span class="st">"quarter"</span>, length.out <span class="op">=</span> <span class="fl">16</span><span class="op">)</span><span class="op">)</span></span>
@@ -380,6 +384,7 @@ label them in red.</p>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">quarters</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">quarter</span>, <span class="va">share</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1.5</span>, alpha <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="co"># the halo</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">launches</span>, shape <span class="op">=</span> <span class="fl">21</span>, size <span class="op">=</span> <span class="fl">6.5</span>, stroke <span class="op">=</span> <span class="fl">1</span>, colour <span class="op">=</span> <span class="va">red</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="st">"Launch"</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">launches</span>, vjust <span class="op">=</span> <span class="fl">2.8</span>, size <span class="op">=</span> <span class="va">small</span>, colour <span class="op">=</span> <span class="va">red</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>expand <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/expansion.html" class="external-link">expansion</a></span><span class="op">(</span>mult <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.15</span>, <span class="fl">0.05</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>

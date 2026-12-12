@@ -128,7 +128,7 @@ so it sees the fill the scale chose.
 **Use it when** the same items were measured twice: pre and post
 campaign, last wave and this wave, two segments. Each row shows where an
 item started and where it ended. The hollow dot is before, the solid dot
-is after, and the row that matters gets the red dot.
+is after, and the row that matters gets the red dot and a halo.
 
 ``` r
 
@@ -145,6 +145,8 @@ ggplot(attributes, aes(y = attribute)) +
   geom_point(aes(x = before), shape = 21, size = 3.5, fill = maison_colors[["warm_white"]]) +
   geom_point(aes(x = after), size = 4) +
   geom_point(aes(x = after), data = top, size = 4, colour = red) +
+  # the halo
+  geom_point(aes(x = after), data = top, shape = 21, size = 6.5, stroke = 1, colour = red) +
   labs(
     title = "Innovation moved the most",
     subtitle = "Percent agreeing, before (hollow) and after (solid) the campaign",
@@ -160,8 +162,8 @@ ggplot(attributes, aes(y = attribute)) +
 ![](gallery_files/figure-html/dumbbell-1.png)
 
 **maison vs ggplot2:** the theme gives segments and points the same
-plum, so the three layers match with no color arguments. Everything else
-is ggplot2.
+plum, so the three layers match with no color arguments. The halo is the
+same hollow red ring as in the dot timeline. Everything else is ggplot2.
 
 ### Concept test (boxplot)
 
@@ -317,8 +319,8 @@ again.
 study. Each dot is a wave of fieldwork, so the reader can see there is
 no data between them. We use these a lot. They have to register on a
 small screen, so the line is thick and a shade lighter than the dots.
-Circle the moments that matter with a hollow red ring and label them in
-red.
+Circle the moments that matter with a halo, a hollow red ring, and label
+them in red.
 
 ``` r
 
@@ -331,6 +333,7 @@ launches <- quarters[quarters$launch, ]
 ggplot(quarters, aes(quarter, share)) +
   geom_line(linewidth = 1.5, alpha = 0.6) +
   geom_point(size = 4) +
+  # the halo
   geom_point(data = launches, shape = 21, size = 6.5, stroke = 1, colour = red) +
   geom_text(aes(label = "Launch"), data = launches, vjust = 2.8, size = small, colour = red) +
   scale_y_continuous(expand = expansion(mult = c(0.15, 0.05))) +
