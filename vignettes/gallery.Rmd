@@ -16,11 +16,10 @@ knitr::opts_chunk$set(
 ```
 
 This is the guide I give to anyone building charts on a Conclusive project.
-It covers the chart types we use most, in roughly the order you will need
-them. Each recipe says when to reach for it, shows code you can copy, and
-says plainly which parts come from maison and which are ordinary ggplot2.
-Most of a good client chart is ordinary ggplot2. maison sets the type,
-colors and geom defaults so you don't have to.
+Every recipe here is a chart where maison saves you work: a palette, a
+default or a helper you would otherwise write by hand. Each one says when to
+reach for it, shows code you can copy, and says which parts come from maison
+and which are ordinary ggplot2.
 
 All the data here is simulated. Each recipe sets its own seed, so you can
 run any one of them on its own after the setup chunk.
@@ -84,43 +83,6 @@ These hold for every chart, whatever the type.
 - **No pie charts.** A donut, rarely, for a single share.
 
 ## Comparing items
-
-### Ranked bars with one highlight
-
-**Use it when** you rank markets, brands, segments or attributes on one
-measure. This is the chart I use most. Sort the bars, put the client's
-answer in red, and print the value on each bar so the axis can go.
-
-```{r ranked-bars}
-markets <- data.frame(
-  market = c("Austin", "Boston", "Chicago", "Denver", "Seattle", "Miami", "Phoenix", "Atlanta"),
-  score = c(71, 64, 58, 77, 69, 52, 61, 66)
-)
-markets$market <- reorder(markets$market, markets$score)
-
-ggplot(markets, aes(score, market, fill = market)) +
-  geom_col(show.legend = FALSE) +
-  geom_text(
-    aes(label = score, colour = after_scale(maison_label_color(fill))),
-    hjust = 1.4, fontface = "bold"
-  ) +
-  scale_fill_manual(values = c(Denver = "#C0292D"), na.value = "#B8B6B7") +
-  scale_x_continuous(breaks = NULL, expand = c(0, 0)) +
-  labs(
-    title = "Denver is the most satisfied market",
-    subtitle = "Satisfaction score (0 to 100)",
-    x = NULL, y = NULL
-  ) +
-  theme_maison(grid = "") +
-  theme(axis.text.y = element_text(hjust = 0))
-```
-
-**maison vs ggplot2:** `scale_fill_manual()` colors Denver red and sends
-every other bar to `na.value`, a light gray, and `maison_label_color()`
-picks dark or light text for each bar.
-The sorting, the labels and the dropped axis are plain ggplot2.
-`maison_label_color()` goes inside `after_scale()` so it sees the fill the
-scale chose.
 
 ### Before and after (dumbbell)
 
@@ -274,7 +236,9 @@ ggplot(ratings, aes(share, area, fill = answer)) +
 need `scale_fill_maison_likert()` because ggplot2 doesn't apply theme
 palettes to ordered factors. The one-color chart takes the five darker steps
 of `"seq_purple"` through `scale_fill_manual()`. `legend_location = "panel"`
-starts the legend where the bars start. The stacking and labels are ggplot2.
+starts the legend where the bars start. `maison_label_color()` picks dark or
+light text for each segment; it goes inside `after_scale()` so it sees the
+fill the scale chose. The stacking is ggplot2.
 
 ### Brand image grid (heatmap)
 
@@ -309,9 +273,10 @@ ggplot(image, aes(attribute, brand, fill = share)) +
   theme(axis.text.y = element_text(hjust = 0))
 ```
 
-**maison vs ggplot2:** the purple ramp is the theme's default for a
+**maison vs ggplot2:** the purple palette is the theme's default for a
 continuous fill, so there is no scale call; `scale_fill_maison_c()` swaps
-in another ramp. The cell text color is `maison_label_color()` again.
+in another palette. `maison_label_color()` picks the cell text color, as
+in the Likert stack.
 
 ## Change over time
 
@@ -447,112 +412,3 @@ ggplot(regions, aes(t, score)) +
 boxes, and `panel_spacing` sets the gap. The `strip.text` margin pulls the
 titles flush left. The stats line is a `geom_text()` at `x = -Inf, y = Inf`,
 which pins it to the top left of every panel.
-
-### Benchmark zones
-
-**Use it when** a score has known thresholds, such as brand health or NPS,
-and the client's real question is "is this good?" Shade the ranges behind
-the line and put the y-axis breaks at the thresholds.
-
-```{r zone-bands}
-zones <- data.frame(
-  zone = factor(c("Weak", "Fair", "Strong"), levels = c("Weak", "Fair", "Strong")),
-  ymin = c(0, 30, 50), ymax = c(30, 50, 80)
-)
-set.seed(1127)
-health <- data.frame(month = months)
-health$score <- 28 + 1.1 * seq_along(months) + rnorm(36, sd = 3)
-
-ggplot(health) +
-  geom_rect(
-    aes(xmin = min(months), xmax = max(months), ymin = ymin, ymax = ymax, fill = zone),
-    data = zones, alpha = 0.3, show.legend = FALSE
-  ) +
-  geom_text(
-    aes(x = min(months) + 15, y = ymax - 3, label = zone),
-    data = zones, hjust = 0, vjust = 1, size = small
-  ) +
-  geom_line(aes(month, score), linewidth = 0.9) +
-  scale_fill_manual(values = maison_pal("seq_gray")(7)[2:4]) +
-  scale_x_date(date_labels = "%Y", date_breaks = "1 year", expand = c(0, 0)) +
-  scale_y_continuous(breaks = c(30, 50), expand = c(0, 0)) +
-  labs(
-    title = "From weak to strong in three years",
-    subtitle = "Brand health score",
-    x = NULL, y = NULL
-  ) +
-  theme_maison(grid = "", axis_text_size = 8, plot_margin = margin(r = 12)) +
-  theme(axis.text = element_text(face = "bold"), axis.text.x = element_text(hjust = 0))
-```
-
-**maison vs ggplot2:** this one is almost all ggplot2. maison supplies the
-gray ramp, `maison_pal("seq_gray")`. The `alpha` is on the layer because a
-theme can't make a mapped fill translucent.
-
-## Relationships
-
-### Brand map (bubble scatter)
-
-**Use it when** you place brands or products on two measures at once, with
-a third as bubble size. Put the client's brand in red, and add a reference
-line where the meaning changes, here zero change.
-
-```{r bubble, eval = requireNamespace("ggrepel", quietly = TRUE)}
-brands <- data.frame(
-  brand = paste("Brand", LETTERS[1:10]),
-  awareness = c(22, 30, 38, 45, 52, 58, 64, 70, 77, 84),
-  change = c(3.1, 1.2, 2.6, 0.8, -0.4, 1.5, -1.6, -0.9, -2.8, -2.1),
-  buyers = c(8, 15, 12, 24, 30, 18, 40, 28, 52, 45)
-)
-brands$client <- brands$brand == "Brand I"
-
-ggplot(brands, aes(awareness, change)) +
-  geom_hline(yintercept = 0) +
-  geom_point(aes(size = buyers, colour = client), alpha = 0.7, show.legend = FALSE) +
-  ggrepel::geom_text_repel(
-    aes(label = brand),
-    family = "Hanken Grotesk", colour = maison_colors[["ink"]], size = small,
-    box.padding = 0.5, point.padding = 12, min.segment.length = 0.3, seed = 1
-  ) +
-  scale_colour_manual(values = c(`FALSE` = maison_colors[["plum"]], `TRUE` = red)) +
-  scale_size_area(max_size = 10) +
-  labs(
-    title = "The best-known brands are losing share",
-    subtitle = "Bubble size is the number of buyers. Brand I is the client.",
-    x = "Awareness, percent", y = "Change in share, points"
-  ) +
-  theme_maison(grid = "XY")
-```
-
-**maison vs ggplot2:** the theme styles the zero line and the axis titles.
-ggrepel ignores theme defaults, so its layer must be given the font family,
-color and size by hand. In a report, pass the family you gave
-`set_maison()`.
-
-## A single share
-
-### Donut
-
-**Use it when** one share is the whole message and the slide has room for a
-big number. Never for more than two or three slices; use bars instead. No
-pie charts.
-
-```{r donut, fig.width = 4.5, fig.height = 5.35, out.width = "50%"}
-intent <- data.frame(
-  answer = factor(c("Likely", "Not likely"), levels = c("Likely", "Not likely")),
-  share = c(73, 27)
-)
-
-ggplot(intent, aes(2, share, fill = answer)) +
-  geom_col(width = 1, position = position_stack(reverse = TRUE), show.legend = FALSE) +
-  annotate("text", x = 0.5, y = 0, label = "73%", size = 28 / .pt, fontface = "bold") +
-  scale_fill_manual(values = c(red, maison_pal("seq_gray")(7)[3])) +
-  coord_polar(theta = "y") +
-  xlim(0.5, 2.5) +
-  labs(title = "Three in four would buy", subtitle = "Purchase intent, percent") +
-  theme_maison(void = TRUE)
-```
-
-**maison vs ggplot2:** `void = TRUE` drops the axes and grid and keeps the
-house type for the title. The hole, the center number and the two colors
-are ggplot2.
