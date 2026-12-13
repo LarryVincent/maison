@@ -48,14 +48,13 @@ base font is Adobe's Aktiv Grotesk.
 library(ggplot2)
 library(maison)
 
-red <- maison_colors[["red"]]
 quiet <- maison_colors[["mauve"]]
 small <- 9 / .pt
 months <- seq(as.Date("2024-01-01"), by = "month", length.out = 36)
 ```
 
-`red` is the highlight, `quiet` is for annotation text, and `small` is the
-9 pt size I use for annotations.
+`quiet` is for annotation text, and `small` is the 9 pt size I use for
+annotations.
 
 ## House rules
 
@@ -83,45 +82,6 @@ These hold for every chart, whatever the type.
 - **No pie charts.** A donut, rarely, for a single share.
 
 ## Comparing items
-
-### Before and after (dumbbell)
-
-**Use it when** the same items were measured twice: pre and post campaign,
-last wave and this wave, two segments. Each row shows where an item started
-and where it ended. The hollow dot is before, the solid dot is after, and the
-row that matters gets the red dot and a halo.
-
-```{r dumbbell}
-attributes <- data.frame(
-  attribute = c("Trustworthy", "Good value", "Easy to use", "Innovative", "For people like me"),
-  before = c(48, 55, 61, 33, 41),
-  after = c(63, 58, 72, 51, 44)
-)
-attributes$attribute <- reorder(attributes$attribute, attributes$after)
-top <- attributes[attributes$attribute == "Innovative", ]
-
-ggplot(attributes, aes(y = attribute)) +
-  geom_segment(aes(x = before, xend = after), linewidth=1.5, alpha = 0.6) +
-  geom_point(aes(x = before), shape = 21, size = 3.5, fill = maison_colors[["warm_white"]]) +
-  geom_point(aes(x = after), size = 4) +
-  geom_point(aes(x = after), data = top, size = 4, colour = red) +
-  # the halo
-  geom_point(aes(x = after), data = top, shape = 21, size = 6.5, stroke = 1, colour = red) +
-  labs(
-    title = "Innovation moved the most",
-    subtitle = "Percent agreeing, before (hollow) and after (solid) the campaign",
-    x = NULL, y = NULL
-  ) +
-  theme_maison(grid = "X") +
-  theme(
-    axis.text.y = element_text(hjust = 0),
-    axis.text.x = element_text(size = 9, face = "bold")
-    )
-```
-
-**maison vs ggplot2:** the theme gives segments and points the same plum, so
-the three layers match with no color arguments. The halo is the same
-hollow red ring as in the dot timeline. Everything else is ggplot2.
 
 ### Concept test (boxplot)
 
@@ -280,40 +240,6 @@ in the Likert stack.
 
 ## Change over time
 
-### Tracking waves (dot timeline)
-
-**Use it when** the data comes in waves: a quarterly tracker, an annual
-study. Each dot is a wave of fieldwork, so the reader can see there is no
-data between them. We use these a lot. They have to register on a small
-screen, so the line is thick and a shade lighter than the dots. Circle the
-moments that matter with a halo, a hollow red ring, and label them in red.
-
-```{r dot-timeline}
-set.seed(1127)
-quarters <- data.frame(quarter = seq(as.Date("2022-01-01"), by = "quarter", length.out = 16))
-quarters$launch <- 1:16 %in% c(5, 11)
-quarters$share <- 18 + cumsum(rnorm(16, sd = 0.4)) + 2.5 * (1:16 > 5) + 2.5 * (1:16 > 11)
-launches <- quarters[quarters$launch, ]
-
-ggplot(quarters, aes(quarter, share)) +
-  geom_line(linewidth = 1.5, alpha = 0.6) +
-  geom_point(size = 4) +
-  # the halo
-  geom_point(data = launches, shape = 21, size = 6.5, stroke = 1, colour = red) +
-  geom_text(aes(label = "Launch"), data = launches, vjust = 2.8, size = small, colour = red) +
-  scale_y_continuous(expand = expansion(mult = c(0.15, 0.05))) +
-  labs(
-    title = "Share steps up after each launch",
-    subtitle = "Market share by quarter (percent)",
-    x = NULL, y = NULL
-  ) +
-  theme_maison()
-```
-
-**maison vs ggplot2:** the line and dot weights are my values, set on the
-layers so the chart looks the same whatever the package defaults are. The
-theme supplies the plum.
-
 ### Monthly series with events
 
 **Use it when** the data is continuous, such as monthly sales or a daily
@@ -364,51 +290,3 @@ needs arguments. The labels, smoothing and end-of-line text are ggplot2.
 `clip = "off"` and the right margin make room for the line labels. Keep
 the raw points small and the dashed trend thin, so neither outweighs the
 line that carries the story.
-
-### Small multiples
-
-**Use it when** you compare the same measure across regions, brands or
-segments over time. One panel each, on a shared scale. Put the headline
-number for each panel right under its title, so the reader gets each
-panel's takeaway before reading the line.
-
-```{r small-multiples}
-set.seed(1127)
-regions <- expand.grid(t = 1:24, region = c("North", "South", "East", "West"))
-regions$score <- 60 + c(0.5, -0.2, 0.2, 0)[regions$region] * regions$t +
-  3 * sin(regions$t / 3 + as.integer(regions$region)) + rnorm(96, sd = 1)
-first <- regions$score[regions$t == 1]
-latest <- regions$score[regions$t == 24]
-stats <- data.frame(
-  region = factor(levels(regions$region), levels = levels(regions$region)),
-  label = sprintf("Now %.0f, %+.0f since launch", latest, round(latest - first) + 0)
-)
-
-ggplot(regions, aes(t, score)) +
-  geom_line() +
-  geom_text(
-    aes(x = -Inf, y = Inf, label = label),
-    data = stats, hjust = 0, vjust = 1, size = small, colour = red
-  ) +
-  facet_wrap(~region, nrow = 1) +
-  scale_x_continuous(breaks = c(6, 12, 18)) +
-  scale_y_continuous(limits = c(50, 85), breaks = seq(50, 80, 10)) +
-  labs(
-    title = "The North pulls away",
-    subtitle = "Satisfaction by month since launch",
-    x = NULL, y = NULL
-  ) +
-  theme_maison(
-    axis_text_size = 8,
-    panel_spacing = grid::unit(1, "lines")
-  ) +
-  theme(
-    strip.text = element_text(margin = margin(l = 0, b = 4)),
-    axis.text = element_text(face = "bold")
-  )
-```
-
-**maison vs ggplot2:** the theme sets facet titles in plain text with no gray
-boxes, and `panel_spacing` sets the gap. The `strip.text` margin pulls the
-titles flush left. The stats line is a `geom_text()` at `x = -Inf, y = Inf`,
-which pins it to the top left of every panel.

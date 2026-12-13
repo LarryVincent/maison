@@ -5,8 +5,7 @@ test_that("gallery recipes match their snapshots", {
 
   plots <- gallery_plots()
   expect_named(plots, c(
-    "dumbbell", "boxplot", "likert", "likert-quiet", "heatmap",
-    "dot-timeline", "time-series", "small-multiples"
+    "boxplot", "likert", "likert-quiet", "heatmap", "time-series"
   ))
 
   for (recipe in names(plots)) {
