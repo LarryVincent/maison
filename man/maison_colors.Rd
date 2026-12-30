@@ -9,6 +9,13 @@ A named character vector of 18 hex codes.
 \usage{
 maison_colors
 }
+\value{
+A named character vector (class \code{character}) of length 18. Each
+element is one brand color as a six-digit hex code, such as \code{"#463752"},
+and its name is the color's name in the table above, such as \code{"plum"}.
+\code{maison_colors[["plum"]]} gives a single color to pass to any ggplot2
+color or fill.
+}
 \description{
 The house palette: Twill's \verb{_brand.yml} colors, the four added in maison
 0.2.0 and two extras added in 0.3.0. Charts and tables take every color

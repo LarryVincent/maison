@@ -1,6 +1,6 @@
 Package: maison
 Title: House Styling for 'ggplot2' and 'tinytable'
-Version: 0.3.0
+Version: 0.3.1
 Authors@R:
     person("Laurence", "Vincent", email = "r@profvincent.com", role = c("aut", "cre", "cph"))
 Description: One presentation layer for charts and tables: a 'ggplot2'
@@ -38,4 +38,4 @@ Config/testthat/edition: 3
 Encoding: UTF-8
 Language: en-US
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

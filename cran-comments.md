@@ -1,6 +1,17 @@
 ## Submission
 
-This is a new submission.
+This is a resubmission of a new package. In reply to the review of 0.3.0:
+
+* `maison_colors.Rd` now has a `\value` section. It states the class (a named
+  character vector of length 18) and what the names and elements mean. Every
+  other help page for an exported object already had one.
+
+Also changed since 0.3.0:
+
+* The version is 0.3.1. No R function changed.
+* The author, maintainer and copyright holder is now listed under the legal
+  name, Laurence Vincent (was Larry Vincent). Same person, same email address.
+* The gallery vignette is rewritten and there is a new introductory vignette.
 
 ## R CMD check results
 
@@ -10,21 +21,20 @@ This is a new submission.
 
 ## Test environments
 
-* Local: Ubuntu 24.04, R 4.3.3, `devtools::check(cran = TRUE)` with the PDF
-  manual: 0 errors, 0 warnings. Two notes came from the check machine and
-  not from the package: "unable to verify current time" (no time server
-  reachable) and "no command 'tidy' found".
+* Local: Ubuntu 24.04, R 4.3.3, `R CMD check --as-cran` with the PDF manual:
+  0 errors, 0 warnings. The only other notes came from the check machine's
+  restricted network: "unable to verify current time" and two links it could
+  not reach.
 * GitHub Actions (R-CMD-check): macOS (release), Windows (release), Ubuntu
   (devel, release, oldrel-1).
-* win-builder (release and devel), macOS builder and R-hub: to be run by the
-  maintainer before submission; results recorded here.
 
 ## Notes for the reviewer
 
 * Visual snapshot tests (vdiffr) are skipped on CRAN.
-* The examples, tests and vignette use `base_family = "sans"`, so nothing
-  depends on fonts installed on the check machine.
-* No example, test or vignette leaves session state changed. `set_maison()`
+* The examples and tests don't depend on fonts installed on the check
+  machine. The vignettes use the package's default font and fall back to
+  "sans" where it is not installed.
+* No example or test leaves session state changed. `set_maison()`
   returns the previous theme and options, and its example restores them.
 
 ## Reverse dependencies
