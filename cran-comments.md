@@ -25,6 +25,8 @@ Also changed since 0.3.0:
   0 errors, 0 warnings. The only other notes came from the check machine's
   restricted network: "unable to verify current time" and two links it could
   not reach.
+* win-builder (R-devel): 0 errors, 0 warnings, 1 note. The note also listed one
+  redirected URL in a vignette, which has since been corrected.
 * GitHub Actions (R-CMD-check): macOS (release), Windows (release), Ubuntu
   (devel, release, oldrel-1).
 
