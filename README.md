@@ -4,7 +4,7 @@
 
 maison is the presentation layer behind a family of reporting tools. It gives every chart and table the same typography, palette and spacing, whether it ends up in a long-form HTML report, a slide deck, or a one-off analysis. Load it once at the top of a document and everything downstream inherits the look.
 
-> **Status: 0.3.0, the first CRAN release candidate.** The interface is frozen for this release. See `NEWS.md` for what changed since 0.2.0.
+> **Status: 0.3.1, the first CRAN release candidate.** The interface is frozen for this release. See `NEWS.md` for what changed since 0.2.0.
 
 ## Where it fits in a tool ecosystem
 
@@ -30,7 +30,7 @@ maison is the presentation layer behind a family of reporting tools. It gives ev
 ## Install
 
 ```r
-# From CRAN (pending: this works once 0.3.0 is accepted)
+# From CRAN (pending: this works once 0.3.1 is accepted)
 install.packages("maison")
 
 # The development version, from GitHub

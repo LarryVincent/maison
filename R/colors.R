@@ -19,6 +19,11 @@
 #' | `indigo`, `petrol` | extras for one-off use, such as a single annotation or a second highlight. Not in any palette, so no chart uses them unless asked |
 #'
 #' @format A named character vector of 18 hex codes.
+#' @return A named character vector (class `character`) of length 18. Each
+#'   element is one brand color as a six-digit hex code, such as `"#463752"`,
+#'   and its name is the color's name in the table above, such as `"plum"`.
+#'   `maison_colors[["plum"]]` gives a single color to pass to any ggplot2
+#'   color or fill.
 #' @seealso [maison_pal()] for the palettes built from these colors.
 #' @examples
 #' maison_colors

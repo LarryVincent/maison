@@ -6,6 +6,8 @@
 \alias{maison-package}
 \title{maison: House Styling for 'ggplot2' and 'tinytable'}
 \description{
+\if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
+
 One presentation layer for charts and tables: a 'ggplot2' theme that carries its own typography, per-geom defaults and color palettes, matching color scales, and a 'tinytable' theme. Everything travels in the theme object, so no global geom defaults or 'ggplot2' options are changed.
 }
 \seealso{
@@ -17,11 +19,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Larry Vincent \email{r@profvincent.com} [copyright holder]
+\strong{Maintainer}: Laurence Vincent \email{r@profvincent.com} [copyright holder]
 
 Authors:
 \itemize{
-  \item Larry Vincent \email{r@profvincent.com} [copyright holder]
+  \item Laurence Vincent \email{r@profvincent.com} [copyright holder]
 }
 
 }
