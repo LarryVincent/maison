@@ -2,7 +2,7 @@
 
 maison was developed to support the presentation layer of documents
 created for [Conclusive](https://www.conclusivegroup.com) and for the
-[research work](https://www.profvincent.com) of [Larry
+[research work](https://profvincent.com/) of [Larry
 Vincent](https://www.linkedin.com/in/laurencevincent). It includes one
 ggplot2 theme, its palettes and scales, and a matching tinytable theme.
 This page provides a high-level overview. For full chart recipes, see
