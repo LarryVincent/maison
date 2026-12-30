@@ -16,8 +16,9 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Larry Vincent <r@profvincent.com> \[copyright holder\]
+**Maintainer**: Laurence Vincent <r@profvincent.com> \[copyright
+holder\]
 
 Authors:
 
-- Larry Vincent <r@profvincent.com> \[copyright holder\]
+- Laurence Vincent <r@profvincent.com> \[copyright holder\]

@@ -1,5 +1,19 @@
 # Changelog
 
+## maison 0.3.1
+
+The version sent back to CRAN after review. No function changed.
+
+- [`?maison_colors`](https://maison.profvincent.com/reference/maison_colors.md)
+  documents its value: the class, and what the names and elements mean.
+- The author and copyright holder is now listed as Laurence Vincent.
+- New vignette,
+  [`vignette("maison")`](https://maison.profvincent.com/articles/maison.md):
+  setup, fonts, palettes, scales, tables and dark slides.
+- [`vignette("gallery")`](https://maison.profvincent.com/articles/gallery.md)
+  is rewritten as “Charts for client work”, a guide to twelve chart
+  types.
+
 ## maison 0.3.0
 
 The first version prepared for CRAN.

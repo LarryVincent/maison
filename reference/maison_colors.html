@@ -11,7 +11,7 @@ from here, so no report hard-codes a hex value."><meta property="og:image" conte
 
     <a class="navbar-brand me-2" href="../index.html">maison</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,6 +55,14 @@ from here, so no report hard-codes a hex value.</p>
     <div class="section level2">
     <h2 id="format">Format<a class="anchor" aria-label="anchor" href="#format"></a></h2>
     <p>A named character vector of 18 hex codes.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p>A named character vector (class <code>character</code>) of length 18. Each
+element is one brand color as a six-digit hex code, such as <code>"#463752"</code>,
+and its name is the color's name in the table above, such as <code>"plum"</code>.
+<code>maison_colors[["plum"]]</code> gives a single color to pass to any ggplot2
+color or fill.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

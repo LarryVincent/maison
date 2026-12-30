@@ -1,4 +1,4 @@
 # License
 
     YEAR: 2026
-    COPYRIGHT HOLDER: Larry Vincent
+    COPYRIGHT HOLDER: Laurence Vincent
